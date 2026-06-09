@@ -13,8 +13,9 @@ return new class extends Migration
     {
         Schema::create('products', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('category_id')->nullable()->constrained('categories')->nullonDelete();
             $table->string('name_product', 255);
-            $table->string('sku', 255)->unique()->comment('Stock Keeping Unit / Kode unik untuk setiap produk');
+            $table->string('sku', 255)->unique()->comment('Stock Keeping Unit / Kode produk');
             $table->integer('harga_jual');
             $table->integer('harga_beli_pokok');
             $table->integer('stock');
