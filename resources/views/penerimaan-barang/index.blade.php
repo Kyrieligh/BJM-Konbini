@@ -40,6 +40,10 @@
                     <label for="">Qty</label>
                     <input type="number" id="qty" class="form-control mx-1" style="width: 100px" min="1">
                 </div>
+                <div>
+                    <label for="">Harga Beli</label>
+                    <input type="number" id="harga_beli" class="form-control mx-1" style="width: 300px" min="1">
+                </div>
                 <div style="padding-top: 32px;">
                     <button type="button" class="btn btn-dark" id="btn-add">Add</button>
                 </div>
@@ -56,6 +60,8 @@
                 <tr>
                     <th>Name Product</th>
                     <th>Qty</th>
+                    <th>Harga Beli</th>
+                    <th>Sub Total</th>
                     <th>Option</th>
                 </tr>
             </thead>
@@ -120,7 +126,11 @@
                 const selectedId = $("#select2").val();
                 const qty =$("#qty").val();
                 const currentStock = $("#current_stock").val();
+                const product = selectedProduct[selectedId];
+                const hargaBeli = $('#harga_beli').val();
+                const subTotal = parseInt(qty) * parseInt(hargaBeli);
 
+                //const product = $("#select2").select2('data')[0];
                 if(!selectedId || !qty) {
                     alert('Please select product and set qty');
                     return;
@@ -131,26 +141,28 @@
                     return;
                 }
                 
+                
                 let exist = false;
                 $('#table-product tbody tr').each(function () {
-                    // element == this
                     const rowProduct = $(this).find("td:first").text();
                     
-                    if(rowProduct === products.name_product) {
+                    if(rowProduct === product.name_product) {
                         let currentQty = parseInt($(this).find("td:eq(1)").text());
                         let newQty = currentQty + parseInt(qty);
 
-                        $(this).find("td:eq").text(newQty);
+                        $(this).find("td:eq(1)").text(newQty);
                         exist = true;
                         return false;
                     }
                 })
-
+                
                 if(!exist){
                     const row = `
-                        <tr>
-                           <td>${products.name_product}</td>
+                        <tr data-id="${product.id}">
+                           <td>${product.name_product}</td>
                            <td>${qty}</td>
+                           <td>${hargaBeli}</td>
+                           <td>${subTotal}</td>
                            <td>
                                <button class="btn btn-danger btn-sm btn-remove">
                                    <i class="fas fa-trash"></i>
@@ -163,6 +175,7 @@
 
                 $("#select2").val(null).trigger("change");
                 $("#qty").val(null);
+                $("#harga_beli").val(null);
                 $("#current_stock").val(null);
 
             });
@@ -175,14 +188,20 @@
                 $("#data-hidden").html("");
             
                 $("#table-product tbody tr").each(function (index, row) {
-                    const nameProduct = $(row).find("td:eq(0)").text();
-                    const qty = $(row).find("td:eq(1)").text();
-                    const productId = $(row).data("id");
+                    const nameProduct   = $(row).find("td:eq(0)").text();
+                    const qty           = $(row).find("td:eq(1)").text();
+                    const productId     = $(row).data("id");
+                    const hargaBeli     = $(row).find("td:eq(2)").text();
+                    const subTotal      = $(row).find("td:eq(3)").text();
 
-                    const inputProduct = `<input type="hidden" name="products[${index}]['name_product']" value="${nameProduct}" />`;
-                    const inputQty     = `<input type="hidden" name="products[${index}]['qty']" value="${qty}" />`;
+                    const inputProduct      = `<input type="hidden" name="product[${index}][name_product]" value="${nameProduct}" />`;
+                    const inputQty          = `<input type="hidden" name="product[${index}][qty]" value="${qty}" />`;
+                    const inputProductId    = `<input type="hidden" name="product[${index}][product_id]" value="${productId}" />`;
+                    const inputHargaBeli    = `<input type="hidden" name="product[${index}][harga_beli]" value="${hargaBeli}" />`;
+                    const inputSubTotal     = `<input type="hidden" name="product[${index}][sub_total]" value="${subTotal}" />`; 
 
-                    $("#data-hidden").append(inputProduct).append(inputQty); 
+
+                    $("#data-hidden").append(inputProduct).append(inputQty).append(inputProductId).append(inputHargaBeli).append(inputSubTotal); 
                 });
             });
         });

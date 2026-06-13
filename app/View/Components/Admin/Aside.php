@@ -24,6 +24,13 @@ class Aside extends Component
                 "is_dropdown" => false,
             ],
             [
+                "label" => "Data Users",
+                "icon" => "fas fa-users",
+                "route_name" => 'users.index',
+                "route_active" => 'users.*',
+                "is_dropdown" => false,
+            ], 
+            [
                 "label"         => "Master Data",
                 "icon"          => "fas fa-database",
                 "route_active"  => 'master-data.*',
@@ -48,6 +55,31 @@ class Aside extends Component
                 "route_name" => 'penerimaan-barang.index',
                 "route_active" => 'penerimaan-barang.*',
                 "is_dropdown" => false
+            ],
+            [
+                "label" => "Pengeluaran Barang",
+                "icon" => "fas fa-store",
+                "route_name" => 'pengeluaran-barang.index',
+                "route_active" => 'pengeluaran-barang.*',
+                "is_dropdown" => false
+            ],
+            [
+                "label"         => "laporan",
+                "icon"          => "fas fa-file-invoice",
+                "route_active"  => 'laporan.*',
+                "is_dropdown"   => true,
+                 "dropdowns"    => 
+                 [
+                    [
+                        "label" => "Penerimaan Barang",
+                        "route_active" => 'laporan.penerimaan-barang.*',
+                        "route_name" => 'laporan.penerimaan-barang.laporan',
+                    ], [
+                        "label" => "Pengeluaran Barang",
+                        "route_active" => 'laporan.pengeluaran-barang.*',
+                        "route_name" => 'laporan.pengeluaran-barang.laporan',
+                    ],
+                 ]
             ],
         ];
     }

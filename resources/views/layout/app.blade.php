@@ -43,14 +43,23 @@ scratch. This page gets rid of all links and provides the needed markup only.
 
     <!-- Right navbar links -->
     <ul class="navbar-nav ml-auto">
-        <form action="{{ route('logout') }}" method="POST">
-            @csrf
-            <button type="submit" class="btn text-danger">Logout</button>
-        </form>
+      <div class="dropdown">
+  <button class="btn btn-secondary dropdown-toggle" type="button" data-toggle="dropdown" aria-expanded="false">
+    {{ ucwords(auth()->user()->name) }}
+  </button>
+  <div class="dropdown-menu">
+    
+    <form action="{{ route('logout') }}" method="POST">
+        @csrf
+        <button type="submit" class="btn text-danger">Logout</button>
+    </form>
+    
+  </div>
+</div>
     </ul>
   </nav>
   <!-- /.navbar -->
-
+<x-user.form-ganti-password />
   <!-- Main Sidebar Container -->
   <x-admin.aside/>
 

@@ -90,4 +90,11 @@ class ProductController extends Controller
         $stock = Product::find($id)->stock;
         return response()->json($stock);  
     }
+
+    public function checkHarga () // kesalahan nama method cekHarga yang benar checkHarga menyesuaikan dari web.php
+    {
+        $id = request()->query('id');
+        $harga = Product::find($id)->harga_jual;
+        return response()->json($harga);
+    }
 }
